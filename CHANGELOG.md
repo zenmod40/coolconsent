@@ -1,0 +1,18 @@
+# Changelog CoolConsent
+
+Toutes les évolutions notables du module sont listées ici.
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
+
+## [1.0.0] — non publiée
+
+Première version open source.
+
+### Ajouté
+
+- **Bannière de consentement** basée sur tarteaucitron.js 1.38.0, en trois placements : carte flottante, barre en bas, fenêtre au centre. « Tout refuser » et « Tout accepter » ont le même poids, « Continuer sans accepter » vaut refus.
+- **Blocage automatique** des scripts et des iframes des services connus (Google Analytics, Google Ads, pixel Meta, TikTok, Pinterest, Snapchat, LinkedIn, Bing, Criteo, Hotjar, Clarity, Matomo, YouTube, Vimeo, Google Maps, chats…), quel que soit le module ou le thème qui les ajoute. Ils ne se lancent qu'une fois le service autorisé.
+- **Relevé des scripts tiers** au fil des visites, avec un classement par catégorie pour les scripts inconnus et un signalement des autres bandeaux de consentement présents.
+- **Google Consent Mode v2** : refus par défaut, mise à jour selon le choix du visiteur. Google Tag Manager reste chargé et suit Consent Mode.
+- **Preuves** : chaque changement de la bannière crée une version datée avec une empreinte de son code, téléchargeable en dossier de preuve. Les choix des visiteurs sont conservés sans adresse IP ni navigateur, puis effacés passé le délai réglé.
+- **API pour les modules** : hook `actionCoolConsentRegisterServices` et `window.CoolConsent` (`has`, `on`, `open`).
+- Composant commun ZM40 : notification de mise à jour, autres modules ZM40, opt-out réseau, charte pour une cybersécurité responsable.
