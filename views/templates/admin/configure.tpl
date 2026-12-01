@@ -39,6 +39,9 @@
 <form method="post" action="{$cc_action|escape:'html':'UTF-8'}" class="panel">
     <input type="hidden" name="cc_tab" value="banner">
     <div class="panel-heading"><i class="icon-comment"></i> {l s='La bannière sur la boutique' mod='coolconsent'}</div>
+    {if $cc_no_services}
+        <div class="cc-alert cc-alert--info"><strong>{l s='La bannière ne s\'affiche pas pour l\'instant.' mod='coolconsent'}</strong> {l s='Aucun service soumis au consentement n\'a été relevé sur la boutique : il n\'y a rien à faire accepter aux visiteurs. Elle apparaîtra d\'elle-même dès qu\'un service sera ajouté (statistiques, publicité, vidéo…).' mod='coolconsent'}</div>
+    {/if}
 
     <div class="cc-line">
         <div class="cc-line__label">

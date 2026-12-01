@@ -18,6 +18,8 @@
 
 Les paiements (Stripe, PayPal, Mollie), les captchas et les bibliothèques techniques ne sont jamais bloqués.
 
+Tant qu'aucun service soumis au consentement n'est relevé sur la boutique, la bannière ne s'affiche pas : il n'y aurait rien à faire accepter. Elle apparaît d'elle-même dès qu'un tel service est ajouté.
+
 ## Compatibilité
 
 PrestaShop **1.7.6 → 9.x** · PHP **7.1+** · Aucune dépendance Composer.

@@ -44,7 +44,7 @@ class CoolConsent extends Module
     {
         $this->name = 'coolconsent';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.0';
+        $this->version = '1.0.1';
         $this->author = 'ZM40';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -169,7 +169,10 @@ class CoolConsent extends Module
         $seen = $this->seen();
         list($html, $found) = CoolConsentRewriter::rewrite($params['html'], $rules, $this->shopHosts());
         $this->noteSeen($found, $rules, $seen);
-        $params['html'] = CoolConsentRewriter::insertHead($html, $this->headBlock($this->bannerServices($rules, $seen, $found)));
+        $services = $this->bannerServices($rules, $seen, $found);
+        // Aucun service soumis au consentement sur la boutique : pas de bannière qui demanderait un choix
+        // inexistant, ni icône, ni fichiers. Elle apparaît d'elle-même dès qu'un service est relevé.
+        $params['html'] = $services ? CoolConsentRewriter::insertHead($html, $this->headBlock($services)) : $html;
     }
 
     /**
@@ -629,6 +632,7 @@ class CoolConsent extends Module
             'cc_rows' => $this->detectedRows($rules),
             'cc_others' => $this->otherBanners($rules),
             'cc_services' => $this->servicesRows($rules),
+            'cc_no_services' => !$this->bannerServices($rules, $this->seen()),
             'cc_stats' => $this->stats(),
             'cc_versions' => $this->versions(),
             'zm40_ah_name' => 'CoolConsent',

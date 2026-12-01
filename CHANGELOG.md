@@ -3,6 +3,12 @@
 Toutes les évolutions notables du module sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [1.0.1] — 2026-12-01
+
+### Amélioré
+
+- **Rien à accepter, rien d'affiché** : tant qu'aucun service soumis au consentement n'est relevé sur la boutique, le module n'ajoute rien aux pages (ni bannière, ni icône de rappel, ni fichiers). La bannière apparaît d'elle-même dès qu'un service est ajouté. L'onglet Bannière du back-office l'indique.
+
 ## [1.0.0] — 2026-12-01
 
 Première publication open source.
