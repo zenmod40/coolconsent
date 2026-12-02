@@ -305,13 +305,6 @@
         }
     };
     window.CoolConsent = api;
-    var queue = Array.isArray(window.coolconsentReady) ? window.coolconsentReady : [];
-    window.coolconsentReady = {push: function (fn) {
-        call(function () {
-            fn(api);
-        });
-    }};
-    queue.forEach(window.coolconsentReady.push);
 
     // Dès le chargement : ce que le visiteur a déjà autorisé repart sans attendre l'affichage de la bannière
     cfg.services.forEach(function (s) {
@@ -320,6 +313,15 @@
     gcmUpdate();
     release();
     placeholders();
+
+    // Les modules inscrits avant ce script reçoivent le choix déjà enregistré (état lu juste au-dessus)
+    var queue = Array.isArray(window.coolconsentReady) ? window.coolconsentReady : [];
+    window.coolconsentReady = {push: function (fn) {
+        call(function () {
+            fn(api);
+        });
+    }};
+    queue.forEach(window.coolconsentReady.push);
 
     if (!cfg.banner) {
         // Bannière coupée : rien ne s'affiche, et rien de ce qui attend un accord ne se charge.

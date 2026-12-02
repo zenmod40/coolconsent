@@ -69,6 +69,12 @@ ou en JavaScript :
 
 Sans CoolConsent, `window.CoolConsent` n'existe pas et votre module garde son comportement habituel.
 
+Un module qui gère lui-même le choix du visiteur (par exemple un outil de mesure qui fonctionne sans cookie avant l'accord) marque son script avec `data-cc-linked="cle"` : CoolConsent le laisse s'exécuter, garde le service dans la bannière et l'affiche « Branché par » le module dans l'onglet Services. C'est ce que fait [CoolTrack](https://github.com/zenmod40/cooltrack) pour Matomo.
+
+```html
+<script data-cc-linked="matomo">/* le module appelle CoolConsent.on('matomo', …) */</script>
+```
+
 Un lien `<a href="#coolconsent">` n'importe où dans la boutique rouvre les choix du visiteur.
 
 ## Limites connues

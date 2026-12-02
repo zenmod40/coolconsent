@@ -3,6 +3,16 @@
 Toutes les évolutions notables du module sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [1.0.2] — 2026-12-02
+
+### Ajouté
+
+- **Scripts branchés** : un script marqué `data-cc-linked="cle"` n'est pas bloqué, son module gère lui-même le choix du visiteur ; le service reste dans la bannière et l'onglet Services indique « Branché par » le module. Utilisé par CoolTrack 1.1.0 pour mesurer sans cookie avant l'accord.
+
+### Corrigé
+
+- **API JavaScript** : un module inscrit par `coolconsentReady` avant le chargement de CoolConsent ne recevait pas le choix déjà enregistré du visiteur. Il le reçoit désormais dès le chargement.
+
 ## [1.0.1] — 2026-12-01
 
 ### Amélioré

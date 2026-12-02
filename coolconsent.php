@@ -44,7 +44,7 @@ class CoolConsent extends Module
     {
         $this->name = 'coolconsent';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.1';
+        $this->version = '1.0.2';
         $this->author = 'ZM40';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -409,6 +409,16 @@ class CoolConsent extends Module
                 $seen['inline'][$key] = $now;
                 $dirty = true;
             }
+            // Branché ou non : la dernière page vue fait foi (le module peut changer de mode)
+            $linked = in_array($key, $found['linked'], true);
+            if ($linked !== isset($seen['linked'][$key])) {
+                if ($linked) {
+                    $seen['linked'][$key] = $now;
+                } else {
+                    unset($seen['linked'][$key]);
+                }
+                $dirty = true;
+            }
         }
         if (!$dirty) {
             return;
@@ -431,6 +441,9 @@ class CoolConsent extends Module
         $seen = json_decode((string) Configuration::get('COOLCONSENT_SEEN'), true);
         if (!is_array($seen) || !isset($seen['hosts'], $seen['inline'])) {
             $seen = ['hosts' => [], 'inline' => []];
+        }
+        if (!isset($seen['linked']) || !is_array($seen['linked'])) {
+            $seen['linked'] = [];
         }
 
         return $seen;
@@ -853,9 +866,19 @@ class CoolConsent extends Module
     {
         $labels = $this->categoryLabels();
         $rows = [];
-        foreach ($this->bannerServices($rules, $this->seen()) as $key => $s) {
+        $seen = $this->seen();
+        foreach ($this->bannerServices($rules, $seen) as $key => $s) {
             if (!empty($s['custom'])) {
                 $source = $this->l('Classé par vous');
+            } elseif (isset($seen['linked'][$key])) {
+                $source = $this->l('Branché par un module');
+                foreach (isset($s['modules']) ? $s['modules'] : [] as $name) {
+                    $module = Module::isEnabled($name) ? Module::getInstanceByName($name) : null;
+                    if ($module) {
+                        $source = sprintf($this->l('Branché par %s'), $module->displayName);
+                        break;
+                    }
+                }
             } elseif (isset($s['module'])) {
                 $module = Module::getInstanceByName($s['module']);
                 $source = sprintf($this->l('Déclaré par %s'), $module ? $module->displayName : $s['module']);

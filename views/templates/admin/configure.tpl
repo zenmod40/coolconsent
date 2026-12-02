@@ -340,6 +340,7 @@
     CoolConsent.on('monmodule', demarrer, arreter);
 });</pre>
         <p class="cc-muted">{l s='Catégories possibles : analytics, ads, social, media, support, necessary. Sans CoolConsent, window.CoolConsent n\'existe pas : votre module garde son comportement habituel.' mod='coolconsent'}</p>
+        <p class="cc-muted">{l s='Un script marqué data-cc-linked="cle" n\'est pas bloqué : le module gère lui-même le choix du visiteur avec CoolConsent.on, et le service reste dans la bannière.' mod='coolconsent'}</p>
     </div>
 </div>
 

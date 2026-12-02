@@ -30,11 +30,12 @@ class CoolConsentRewriter
      * @param array  $hosts  domaines de la boutique (jamais relevés comme tiers)
      *
      * @return array [html, found] ; found['hosts'] = [host => ['kind' => script|iframe, 'services' => [keys]]],
-     *               found['inline'] = [keys] des services reconnus dans des scripts en ligne
+     *               found['inline'] = [keys] des services reconnus dans des scripts en ligne,
+     *               found['linked'] = [keys] des services dont un module a branché le script sur l'API
      */
     public static function rewrite($html, array $rules, array $hosts)
     {
-        $found = ['hosts' => [], 'inline' => []];
+        $found = ['hosts' => [], 'inline' => [], 'linked' => []];
 
         // Pas de <head> : ce n'est pas une page complète (fragment, AJAX), on ne touche à rien.
         if (!preg_match('#<head\b[^>]*>#i', $html, $m, PREG_OFFSET_CAPTURE)) {
@@ -75,6 +76,15 @@ class CoolConsentRewriter
     private static function script(array $s, array $rules, array $hosts, array &$found)
     {
         $attrs = $s[1];
+        // Script qu'un module a branché sur l'API (data-cc-linked="cle") : il gère lui-même le choix du
+        // visiteur, on le laisse tel quel mais le service reste dans la bannière.
+        $linked = self::attr($attrs, 'data-cc-linked');
+        if ($linked !== null && isset($rules[$linked])) {
+            $found['inline'] = array_values(array_unique(array_merge($found['inline'], [$linked])));
+            $found['linked'] = array_values(array_unique(array_merge($found['linked'], [$linked])));
+
+            return $s[0];
+        }
         // Nos propres scripts, et ceux qu'un module a déjà confiés à CoolConsent
         if (stripos($attrs, 'data-cc-') !== false) {
             return $s[0];
