@@ -4,7 +4,7 @@
 
 *Cookie banner and consent management for PrestaShop. Free & open source (OSL 3.0).*
 
-![PrestaShop 1.7.6 → 9](https://img.shields.io/badge/PrestaShop-1.7.6%20%E2%86%92%209-blue) [![Version](https://img.shields.io/github/v/release/zenmod40/coolconsent)](https://github.com/zenmod40/coolconsent/releases/latest)
+![PrestaShop 1.7.6 → 9](https://img.shields.io/badge/PrestaShop-1.7.6%20%E2%86%92%209-blue) [![Téléchargements](https://img.shields.io/github/downloads/zenmod40/coolconsent/total.svg)](https://github.com/zenmod40/coolconsent/releases) [![Version](https://img.shields.io/github/v/release/zenmod40/coolconsent)](https://github.com/zenmod40/coolconsent/releases/latest)
 ![License: OSL 3.0](https://img.shields.io/badge/License-OSL--3.0-blue)
 
 ## Ce que fait CoolConsent
