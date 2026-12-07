@@ -44,7 +44,7 @@ class CoolConsent extends Module
     {
         $this->name = 'coolconsent';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.2';
+        $this->version = '1.0.3';
         $this->author = 'ZM40';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -247,6 +247,9 @@ class CoolConsent extends Module
         foreach ($services as $key => $s) {
             $list[] = ['k' => $key, 'n' => $s['name'], 't' => CoolConsentCatalog::tacType($s['category']),
                 'u' => isset($s['policy']) ? (string) $s['policy'] : '', 'g' => isset($s['gcm']) ? $s['gcm'] : []];
+            if (!empty($s['cookies'])) {
+                $list[count($list) - 1]['c'] = array_values($s['cookies']);
+            }
             if (!empty($s['gcm'])) {
                 $signals[$key] = $s['gcm'];
             }
@@ -488,8 +491,14 @@ class CoolConsent extends Module
                         $patterns[] = $p;
                     }
                 }
+                $cookies = [];
+                foreach (isset($s['cookies']) && is_array($s['cookies']) ? $s['cookies'] : [] as $c) {
+                    if (is_string($c) && preg_match('/^[A-Za-z0-9_.\-]{2,64}\*?$/', $c)) {
+                        $cookies[] = $c;
+                    }
+                }
                 $declared[$s['key']] = ['name' => substr(trim((string) $s['name']), 0, 128), 'category' => $s['category'], 'policy' => $policy,
-                    'patterns' => $patterns, 'module' => (string) $module];
+                    'patterns' => $patterns, 'cookies' => array_slice(array_unique($cookies), 0, 20), 'module' => (string) $module];
             }
         }
         Configuration::updateValue('COOLCONSENT_DECLARED', json_encode($declared));

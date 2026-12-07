@@ -14,6 +14,7 @@
 - **Relevé des scripts tiers** : chaque domaine externe chargé par la boutique est listé dans le back-office, avec le module qui l'ajoute quand il est connu. Un script inconnu se classe en un clic.
 - **Google Consent Mode v2** : signaux refusés par défaut, mis à jour selon le choix du visiteur. Google Tag Manager reste chargé et ses balises Google suivent le choix.
 - **Preuves** : chaque changement de la bannière crée une version datée, avec ce qui a changé et une empreinte de son code. Le dossier se télécharge en JSON. Les choix des visiteurs sont enregistrés avec un identifiant aléatoire, sans adresse IP ni navigateur, et effacés passé le délai que vous réglez.
+- **Cookies effacés au retrait de l'accord** : quand le visiteur refuse un service qu'il avait accepté, les cookies que ce service a posés sur la boutique (`_ga`, `_fbp`, `_pk_id`…) sont supprimés aussitôt.
 - **Compatible cache de pages** : la page envoyée est la même pour tous les visiteurs, le choix est appliqué dans le navigateur.
 
 Les paiements (Stripe, PayPal, Mollie), les captchas et les bibliothèques techniques ne sont jamais bloqués.
@@ -46,6 +47,7 @@ public function hookActionCoolConsentRegisterServices()
         'category' => 'analytics', // analytics, ads, social, media, support, necessary
         'policy_url' => 'https://exemple.fr/confidentialite',
         'patterns' => ['cdn\.exemple\.fr/'], // facultatif : scripts à bloquer automatiquement
+        'cookies' => ['mon_id', 'mon_sess_*'],  // facultatif : effacés au refus (« * » final = début du nom)
     ]];
 }
 ```
@@ -80,7 +82,7 @@ Un lien `<a href="#coolconsent">` n'importe où dans la boutique rouvre les choi
 ## Limites connues
 
 - CoolConsent voit les scripts présents dans la page. Un script qui en charge un autre ensuite (un chat, un widget) est repéré par son premier script : c'est celui-là qu'il faut classer.
-- Un service refusé après avoir été accepté s'arrête au rechargement de la page.
+- Un service refusé après avoir été accepté s'arrête au rechargement de la page. Ses cookies posés sur la boutique sont effacés tout de suite ; ceux qu'il a posés sur son propre domaine (facebook.com, youtube.com…) ne sont accessibles à aucune boutique, et ce qu'il garde dans le stockage local du navigateur n'est pas effacé.
 - Les balises non Google placées dans Google Tag Manager doivent porter leur propre condition de consentement dans GTM.
 
 ## Confidentialité du module

@@ -3,6 +3,16 @@
 Toutes les évolutions notables du module sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [1.0.3] — 2026-12-07
+
+### Corrigé
+
+- **Retrait d'un accord** : les cookies que le service refusé a posés sur la boutique sont effacés (Google Analytics, Google Ads, pixel Meta, TikTok, Pinterest, Snapchat, LinkedIn, Microsoft Advertising, Criteo, Hotjar, Clarity, Matomo, Crisp, Tawk.to, Zendesk, Intercom), sur l'hôte comme sur le domaine parent. Le nettoyage repasse à chaque page tant que le service reste refusé.
+
+### Ajouté
+
+- **Hook `actionCoolConsentRegisterServices`** : champ facultatif `cookies` (noms exacts, ou début de nom suivi de `*`).
+
 ## [1.0.2] — 2026-12-02
 
 ### Ajouté

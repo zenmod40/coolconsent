@@ -24,6 +24,9 @@ if (!defined('_PS_VERSION_')) {
  * gcm  : signaux Google Consent Mode accordés quand le visiteur autorise le service.
  * adds : services ajoutés à la bannière quand celui-ci est présent (GTM porte GA4 et Google Ads).
  * modules : modules PrestaShop qui posent souvent ce script, pour la colonne « Ajouté par ».
+ * cookies : cookies que le service pose sur le domaine de la boutique, effacés quand le visiteur
+ *           le refuse ; « _ga_* » = tout nom qui commence par « _ga_ ». Ceux posés sur le domaine
+ *           du service (facebook.com, youtube.com…) sont hors d'atteinte d'une boutique.
  */
 class CoolConsentCatalog
 {
@@ -37,32 +40,32 @@ class CoolConsentCatalog
                 'patterns' => ['googletagmanager\.com/gtm\.js'], 'adds' => ['ga4', 'googleads']],
             'ga4' => ['name' => 'Google Analytics', 'category' => 'analytics', 'policy' => 'https://policies.google.com/privacy',
                 'patterns' => ['googletagmanager\.com/gtag/js\?id=G(T)?-', 'gtag\(\s*[\'"]config[\'"]\s*,\s*[\'"]G-', 'google-analytics\.com/(analytics|ga)\.js'],
-                'gcm' => ['analytics_storage'], 'modules' => ['ps_googleanalytics']],
+                'gcm' => ['analytics_storage'], 'modules' => ['ps_googleanalytics'], 'cookies' => ['_ga', '_ga_*', '_gid', '_gat*', '__utm*']],
             'googleads' => ['name' => 'Google Ads', 'category' => 'ads', 'policy' => 'https://policies.google.com/privacy',
                 'patterns' => ['googletagmanager\.com/gtag/js\?id=(AW|GT)-', 'gtag\(\s*[\'"]config[\'"]\s*,\s*[\'"]AW-', 'googleadservices\.com'],
-                'gcm' => ['ad_storage', 'ad_user_data', 'ad_personalization']],
+                'gcm' => ['ad_storage', 'ad_user_data', 'ad_personalization'], 'cookies' => ['_gcl_*']],
             // Publicité
             'metapixel' => ['name' => 'Pixel Meta', 'category' => 'ads', 'policy' => 'https://www.facebook.com/privacy/policy/',
-                'patterns' => ['connect\.facebook\.net/[^"\'\s]*fbevents\.js', 'fbq\(\s*[\'"]init'], 'modules' => ['ps_facebook', 'pspixel']],
+                'patterns' => ['connect\.facebook\.net/[^"\'\s]*fbevents\.js', 'fbq\(\s*[\'"]init'], 'modules' => ['ps_facebook', 'pspixel'], 'cookies' => ['_fbp', '_fbc']],
             'tiktok' => ['name' => 'TikTok', 'category' => 'ads', 'policy' => 'https://www.tiktok.com/legal/privacy-policy',
-                'patterns' => ['analytics\.tiktok\.com', 'ttq\.load\(']],
+                'patterns' => ['analytics\.tiktok\.com', 'ttq\.load\('], 'cookies' => ['_ttp', 'ttcsid*']],
             'pinterest' => ['name' => 'Pinterest', 'category' => 'ads', 'policy' => 'https://policy.pinterest.com/privacy-policy',
-                'patterns' => ['s\.pinimg\.com/ct/', 'pintrk\(']],
+                'patterns' => ['s\.pinimg\.com/ct/', 'pintrk\('], 'cookies' => ['_pin_unauth', '_epik', '_derived_epik', '_pinterest_*']],
             'snapchat' => ['name' => 'Snapchat', 'category' => 'ads', 'policy' => 'https://values.snap.com/privacy/privacy-policy',
-                'patterns' => ['sc-static\.net/scevent', 'snaptr\(']],
+                'patterns' => ['sc-static\.net/scevent', 'snaptr\('], 'cookies' => ['_scid*', '_sctr']],
             'linkedin' => ['name' => 'LinkedIn', 'category' => 'ads', 'policy' => 'https://www.linkedin.com/legal/privacy-policy',
-                'patterns' => ['snap\.licdn\.com', '_linkedin_partner_id']],
+                'patterns' => ['snap\.licdn\.com', '_linkedin_partner_id'], 'cookies' => ['li_fat_id']],
             'bing' => ['name' => 'Microsoft Advertising', 'category' => 'ads', 'policy' => 'https://privacy.microsoft.com/privacystatement',
-                'patterns' => ['bat\.bing\.com']],
+                'patterns' => ['bat\.bing\.com'], 'cookies' => ['_uet*']],
             'criteo' => ['name' => 'Criteo', 'category' => 'ads', 'policy' => 'https://www.criteo.com/privacy/',
-                'patterns' => ['static\.criteo\.net', 'dynamic\.criteo\.com', 'criteo_q']],
+                'patterns' => ['static\.criteo\.net', 'dynamic\.criteo\.com', 'criteo_q'], 'cookies' => ['cto_*']],
             // Mesure d'audience
             'hotjar' => ['name' => 'Hotjar', 'category' => 'analytics', 'policy' => 'https://www.hotjar.com/legal/policies/privacy/',
-                'patterns' => ['static\.hotjar\.com', '_hjSettings']],
+                'patterns' => ['static\.hotjar\.com', '_hjSettings'], 'cookies' => ['_hj*']],
             'clarity' => ['name' => 'Microsoft Clarity', 'category' => 'analytics', 'policy' => 'https://privacy.microsoft.com/privacystatement',
-                'patterns' => ['clarity\.ms/tag']],
+                'patterns' => ['clarity\.ms/tag'], 'cookies' => ['_clck', '_clsk']],
             'matomo' => ['name' => 'Matomo', 'category' => 'analytics', 'policy' => '',
-                'patterns' => ['/matomo\.js', '/piwik\.js', '_paq\.push\('], 'modules' => ['cooltrack']],
+                'patterns' => ['/matomo\.js', '/piwik\.js', '_paq\.push\('], 'modules' => ['cooltrack'], 'cookies' => ['_pk_*', 'mtm_*']],
             // Réseaux sociaux
             'facebook' => ['name' => 'Facebook', 'category' => 'social', 'policy' => 'https://www.facebook.com/privacy/policy/',
                 'patterns' => ['connect\.facebook\.net/[^"\'\s]*sdk\.js']],
@@ -75,13 +78,13 @@ class CoolConsentCatalog
                 'patterns' => ['google\.[a-z.]+/maps/embed', 'maps\.googleapis\.com/maps/api/js']],
             // Assistance et chat
             'crisp' => ['name' => 'Crisp', 'category' => 'support', 'policy' => 'https://crisp.chat/en/privacy/',
-                'patterns' => ['client\.crisp\.chat']],
+                'patterns' => ['client\.crisp\.chat'], 'cookies' => ['crisp-client*']],
             'tawk' => ['name' => 'Tawk.to', 'category' => 'support', 'policy' => 'https://www.tawk.to/privacy-policy/',
-                'patterns' => ['embed\.tawk\.to']],
+                'patterns' => ['embed\.tawk\.to'], 'cookies' => ['twk_*', 'TawkConnectionTime']],
             'zendesk' => ['name' => 'Zendesk', 'category' => 'support', 'policy' => 'https://www.zendesk.com/company/agreements-and-terms/privacy-notice/',
-                'patterns' => ['static\.zdassets\.com']],
+                'patterns' => ['static\.zdassets\.com'], 'cookies' => ['__zlc*']],
             'intercom' => ['name' => 'Intercom', 'category' => 'support', 'policy' => 'https://www.intercom.com/legal/privacy',
-                'patterns' => ['widget\.intercom\.io']],
+                'patterns' => ['widget\.intercom\.io'], 'cookies' => ['intercom-*']],
             // Nécessaires : reconnus pour ne pas les signaler comme inconnus
             'stripe' => ['name' => 'Paiement Stripe', 'category' => 'necessary', 'patterns' => ['js\.stripe\.com']],
             'paypal' => ['name' => 'Paiement PayPal', 'category' => 'necessary', 'patterns' => ['paypal\.com/sdk/js', 'paypalobjects\.com'], 'modules' => ['ps_checkout', 'paypal']],

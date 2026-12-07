@@ -138,6 +138,33 @@
         });
     }
 
+    /**
+     * Efface les cookies d'un service refusé, posés sur le domaine de la boutique. « _ga_* » couvre
+     * tout nom qui commence par « _ga_ ». Le domaine d'un cookie n'est pas lisible : on l'efface
+     * pour l'hôte et pour chaque domaine parent (le navigateur ignore les suffixes publics).
+     */
+    function purge(key) {
+        var names = byKey[key] && byKey[key].c;
+        if (!names || !names.length) {
+            return;
+        }
+        var host = location.hostname.split('.');
+        document.cookie.split(';').forEach(function (pair) {
+            var name = pair.split('=')[0].trim();
+            var hit = names.some(function (n) {
+                return n.charAt(n.length - 1) === '*' ? name.indexOf(n.slice(0, -1)) === 0 : name === n;
+            });
+            if (!hit) {
+                return;
+            }
+            var gone = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+            document.cookie = gone;
+            for (var i = 0; i < host.length - 1; i++) {
+                document.cookie = gone + '; domain=.' + host.slice(i).join('.');
+            }
+        });
+    }
+
     function gcmUpdate() {
         if (!cfg.gcm || typeof window.gtag !== 'function') {
             return;
@@ -177,6 +204,9 @@
         gcmUpdate();
         release();
         changed.forEach(function (k) {
+            if (current[k] === false) {
+                purge(k);
+            }
             (listeners[k] || []).forEach(function (l) {
                 call(current[k] === true ? l[0] : (current[k] === false ? l[1] : null));
             });
@@ -307,8 +337,12 @@
     window.CoolConsent = api;
 
     // Dès le chargement : ce que le visiteur a déjà autorisé repart sans attendre l'affichage de la bannière
+    // Un script resté actif après un retrait d'accord a pu réécrire ses cookies : on repasse au chargement
     cfg.services.forEach(function (s) {
         current[s.k] = stored(s.k);
+        if (current[s.k] === false) {
+            purge(s.k);
+        }
     });
     gcmUpdate();
     release();
